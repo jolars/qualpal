@@ -105,3 +105,16 @@ jobs:
           path: build/legacy-pages
       - uses: actions/deploy-pages@v5
         id: pages
+
+  required-ci:
+    name: "Required CI (Site)"
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    needs: ["build"]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Require CI to succeed
+        env:
+          JOB_RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          jq -e 'any(.[]; . == "success") and all(.[]; . == "success" or . == "skipped")' <<< "$JOB_RESULTS"

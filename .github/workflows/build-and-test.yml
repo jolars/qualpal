@@ -97,3 +97,16 @@ jobs:
 
       - name: Build legacy redirects
         run: python3 docs/redirect_pages.py build/docs/html build/docs/redirects
+
+  required-ci:
+    name: "Required CI (Build-and-test)"
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    needs: ["build-and-test", "docs"]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Require CI to succeed
+        env:
+          JOB_RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          jq -e 'any(.[]; . == "success") and all(.[]; . == "success" or . == "skipped")' <<< "$JOB_RESULTS"
