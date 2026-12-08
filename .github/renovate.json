@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "schedule:weekly"],
+  "extends": ["config:recommended"],
   "enabledManagers": ["github-actions", "npm"],
   "includePaths": [".github/**", "web/package.json"],
   "platformAutomerge": true,
