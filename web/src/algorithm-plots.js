@@ -4,6 +4,7 @@ import rgb from "../../build/algorithm-data/data/rgb_points.dat?raw";
 import xyz from "../../build/algorithm-data/data/xyz_points.dat?raw";
 import din from "../../build/algorithm-data/data/din99d_points.dat?raw";
 import candidates from "../../build/algorithm-data/data/all_colors.dat?raw";
+import paletteSelection from "../../build/algorithm-data/palette-selection.html?raw";
 import "./algorithm-plots.css";
 
 function readPoints(source) {
@@ -175,6 +176,16 @@ function renderPalette(container) {
 }
 
 export function mount(element, { props, signal }) {
+  if (props.view === "selection-algorithm") {
+    const root = select(element).append("div")
+      .attr("class", "algorithm-selection")
+      .attr("role", "region")
+      .attr("aria-label", "Discrete palette selection")
+      .attr("tabindex", 0)
+      .html(paletteSelection);
+    return () => { root.remove(); };
+  }
+
   const root = select(element).append("div").attr("class", "algorithm-plots");
   if (props.view === "palette") {
     renderPalette(root);

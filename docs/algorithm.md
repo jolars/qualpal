@@ -56,39 +56,27 @@ problem exactly would be intractable.
 Instead, qualpal uses a heuristic algorithm based on the basic idea of *farthest
 point* sampling in (Schlömer et al. 2011).
 
-Letting `n` be the desired size of the palette and `m`, the algorithm works as
-follows:
+The [discrete selection step](https://github.com/jolars/qualpal/blob/main/src/qualpal/farthest_points.cpp)
+starts with the first $n$ of $m$ candidates. The distance matrix $D$ gives the
+distance between every pair. The steps below cover selection without fixed
+colors or a background.
 
-```
-P <- 1:n // Selected palette
-C <- (n + 1):m // Candidate set
-D <- Color difference matrix
-repeat
-  for i in P
-    // Put point i back into the candidate set
-    C = C ∪ {i}
-    P = P \ {i}
+::: {.component name="algorithm-plots" props='{"view":"selection-algorithm"}'}
 
-    // Find the point j in C that is farthest from all points in P
-    j = P ∪ {argmax_{c in C} min_{p \in P} D[c, p]}
+1. Select the first $n$ candidates and set the rest aside. Return immediately
+   if the palette has one color or there are no unused candidates.
+2. Visit each palette position in order. With its current color set aside,
+   score that color and each unused candidate by its minimum distance to
+   the other selected colors.
+3. If the best unused candidate scores higher than the current color, swap
+   them. Use the updated palette for the next position.
+4. Repeat until a full pass makes no swaps.
 
-    // Move point j from C to P
-    P = P ∪ {j}
-    C = C \ {j}
-  end for
-until P does not change
-```
+:::
 
-Iteratively, we put one point from our current palette (P) back into the
-candidate set (C) and check all distances between the points in C to those in P
-to find the point with the maximum minimum distance. We continue until P does
-not change (which is guaranteed to happen eventually), which means that none of
-the candidate points were able to provide an improvement. Let's see how this
-works on the same data set we used above.
-
-The algorithm is guaranteed to converge, and the result is a set of colors that
-are (approximately) maximally distinct from each other, according to the
-computed distance matrix.
+A swap must strictly improve the replaced color's score, so ties with the
+current color leave that position unchanged. Once the search stops, no
+single replacement improves that score.
 
 For the running example, the algorithm would select the following colors.
 
@@ -102,13 +90,8 @@ You can see the computed color palette in the following image.
 ![Final color palette](images/palette_strip.svg)
 :::
 
-As far as the complexity of the algorithm is concerned, it is
-
-- **Distance Matrix**: O(n²) for n candidate colors
-- **Sampling**: O(n) to sample n colors from the distance matrix
-- **Farthest Point Sampling**: O(kn²) where k is the number of colors to select
-  (since we need to compute distances for each selected color against all
-  others)
+Computing and storing $D$ takes $O(m^2)$. A pass over the palette takes
+$O(mn^2)$ time in the worst case. The number of passes depends on the input.
 
 ## Color Vision Deficiency Simulation
 

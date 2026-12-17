@@ -26,6 +26,7 @@
     "diplodocus": "0.23.0",
     "linkedom": "^0.18.15",
     "postcss": "^8.5.34",
+    "pseudocode": "^2.4.1",
     "svelte": "^5.59.2",
     "tailwindcss": "^4.1.11",
     "topojson-client": "^3.1.0",
@@ -34,5 +35,10 @@
     "vite-plugin-sitemap": "^0.11.0",
     "wrangler": "^4.168.0",
     "yaml": "^2.9.1"
+  },
+  "overrides": {
+    "pseudocode": {
+      "katex": "^0.19.1"
+    }
   }
 }
