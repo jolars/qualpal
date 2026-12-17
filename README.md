@@ -6,16 +6,17 @@
 [![JOSS](https://joss.theoj.org/papers/10.21105/joss.08936/status.svg)](https://doi.org/10.21105/joss.08936)
 
 Qualpal is a C++ library and command-line tool for generating **distinct color
-palettes** for categorical data. Give it a set of candidate colors and a
-palette size, and it tries to make even the closest pair of colors in the
-palette easy to tell apart.
+palettes** for categorical data. Give it a set of candidate colors and a palette
+size, and it tries to make even the closest pair of colors in the palette easy
+to tell apart.
 
 Try the [web app](https://qualpal.cc/app/) or read the
 [documentation](https://qualpal.cc/docs/).
 
 ## Highlights
 
-- Sample from HSL or LCHab ranges, supply your own colors, or use a built-in palette.
+- Sample from HSL or LCHab ranges, supply your own colors, or use a built-in
+  palette.
 - Account for color vision deficiencies and the background color.
 - Add colors to an existing palette while keeping its colors fixed.
 
@@ -44,27 +45,28 @@ main()
 ![The selected palette of green, orange, and purple](docs/images/examples/lib_hex.svg)
 
 See [Getting started](https://qualpal.cc/docs/guides/getting_started) to
-configure a palette, or browse the [examples](https://qualpal.cc/docs/guides/examples)
-and [C++ reference](https://qualpal.cc/packages/cpp/).
+configure a palette, or browse the
+[examples](https://qualpal.cc/docs/guides/examples) and [C++
+reference](https://qualpal.cc/packages/cpp/).
 
 ## Command line, R, and Python
 
-| Interface    | Package or guide                                          | Install                                    |
-| ------------ | --------------------------------------------------------- | ------------------------------------------ |
-| Command line | [Command-line guide](https://qualpal.cc/docs/command-line) | [Installation guide](docs/installation.md) |
-| R            | [`qualpalr`](https://cran.r-project.org/package=qualpalr)    | `install.packages("qualpalr")`              |
-| Python       | [`qualpal`](https://pypi.org/project/qualpal/)               | `python -m pip install qualpal`             |
+  | Interface    | Package or guide                                           | Install                                    |
+  | ------------ | ---------------------------------------------------------  | ------------------------------------------ |
+  | Command line | [Command-line guide](https://qualpal.cc/docs/command-line) | [Installation guide](docs/installation.md) |
+  | R            | [`qualpalr`](https://cran.r-project.org/package=qualpalr)  | `install.packages("qualpalr")`             |
+  | Python       | [`qualpal`](https://pypi.org/project/qualpal/)             | `python -m pip install qualpal`            |
 
 ## Citation
 
-If you use Qualpal in your research, please cite the
-[JOSS paper](https://doi.org/10.21105/joss.08936). See [`CITATION.cff`](CITATION.cff)
+If you use Qualpal in your research, please cite the [JOSS
+paper](https://doi.org/10.21105/joss.08936). See [`CITATION.cff`](CITATION.cff)
 for citation metadata.
 
 ## Contributing
 
-See the [contributor guide](CONTRIBUTING.md) to build, test, or work on the site.
-Release notes are available in the [changelog](CHANGELOG.md).
+See the [contributor guide](CONTRIBUTING.md) to build, test, or work on the
+site. Release notes are available in the [changelog](CHANGELOG.md).
 
 ## License
 
