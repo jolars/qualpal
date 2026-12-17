@@ -254,8 +254,9 @@ if(BUILD_DOCS)
 
     FetchContent_Declare(
         doxygen-awesome-css
-        URL https://github.com/jothepro/doxygen-awesome-css/archive/refs/tags/v2.5.0.zip
-        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+        GIT_REPOSITORY https://github.com/jothepro/doxygen-awesome-css.git
+        GIT_TAG v2.5.0
+        GIT_SHALLOW TRUE
     )
     FetchContent_MakeAvailable(doxygen-awesome-css)
     FetchContent_GetProperties(doxygen-awesome-css SOURCE_DIR AWESOME_CSS_DIR)
