@@ -23,16 +23,16 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796896324,
-        "narHash": "sha256-SgdbBBg5UtAtmkcg7P2xdE91gpo7govrdInVk7S1yN4=",
+        "lastModified": 1797456174,
+        "narHash": "sha256-epaMMusrRYI6o1lbM/i9mYbodkmtIL9k7jT4wKA6K9A=",
         "owner": "jolars",
         "repo": "diplodocus",
-        "rev": "421df3aa413a6afc0f1d958140c70ff3294cd9a9",
+        "rev": "229d3ab856c44c6636663d9a43688ec17bb6b0d7",
         "type": "github"
       },
       "original": {
         "owner": "jolars",
-        "ref": "v0.22.1",
+        "ref": "v0.23.0",
         "repo": "diplodocus",
         "type": "github"
       }
