@@ -296,8 +296,9 @@ if(BUILD_DOCS)
         docs/colors.md
         docs/examples.md
         docs/mainpage.md
-        docs/installation.md
         docs/getting_started.md
+        # Append new guides to preserve Doxygen's generated section anchors.
+        docs/installation.md
         include/
         ALL
         COMMENT "Generate package documentation"
