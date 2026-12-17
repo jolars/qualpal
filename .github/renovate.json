@@ -5,11 +5,24 @@
   ],
   "enabledManagers": [
     "github-actions",
-    "npm"
+    "npm",
+    "custom.regex"
   ],
   "includePaths": [
     ".github/**",
-    "web/package.json"
+    "web/package.json",
+    "CMakeLists.txt"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^CMakeLists\\.txt$/"],
+      "datasourceTemplate": "github-tags",
+      "matchStrings": [
+        "GIT_REPOSITORY\\s+https://github\\.com/(?<depName>[\\w.-]+/[\\w.-]+?)(?:\\.git)?\\s+GIT_TAG\\s+(?<currentValue>[^\\s)]+)",
+        "URL\\s+https://github\\.com/(?<depName>[\\w.-]+/[\\w.-]+)/archive/refs/tags/(?<currentValue>[^\\s/)]+)\\.zip"
+      ]
+    }
   ],
   "packageRules": [
     {

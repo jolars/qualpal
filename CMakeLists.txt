@@ -252,15 +252,9 @@ target_link_libraries(generate_data PRIVATE qualpal::qualpal)
 if(BUILD_DOCS)
     find_package(Doxygen REQUIRED)
 
-    string(
-        CONCAT AWESOME_CSS_URL
-        "https://github.com/jothepro/"
-        "doxygen-awesome-css/archive/refs/heads/main.zip"
-    )
-
     FetchContent_Declare(
         doxygen-awesome-css
-        URL ${AWESOME_CSS_URL}
+        URL https://github.com/jothepro/doxygen-awesome-css/archive/refs/tags/v2.5.0.zip
         DOWNLOAD_EXTRACT_TIMESTAMP TRUE
     )
     FetchContent_MakeAvailable(doxygen-awesome-css)
