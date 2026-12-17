@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://devenv.sh/devenv.schema.json
 inputs:
   diplodocus:
-    url: github:jolars/diplodocus
+    url: github:jolars/diplodocus/v0.22.1
   nixpkgs:
     url: github:cachix/devenv-nixpkgs/rolling
 

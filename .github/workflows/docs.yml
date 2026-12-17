@@ -15,12 +15,20 @@ permissions:
 
 jobs:
   build:
+    name: Build documentation site
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Read and verify the Diplodocus pin
+        id: diplodocus
+        run: |
+          version="$(bash site/diplodocus-version.sh --check-lock)"
+          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
       - uses: jolars/setup-diplodocus@v1
+        with:
+          version: ${{ steps.diplodocus.outputs.version }}
       - uses: actions/setup-python@v7
         with:
           python-version: '3.15'

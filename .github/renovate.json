@@ -1,13 +1,65 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>jolars/renovate-config"],
-  "enabledManagers": ["github-actions", "npm"],
-  "includePaths": [".github/**", "web/package.json"],
+  "extends": [
+    "github>jolars/renovate-config"
+  ],
+  "enabledManagers": [
+    "github-actions",
+    "npm",
+    "custom.regex"
+  ],
+  "includePaths": [
+    ".github/**",
+    "web/package.json",
+    "devenv.yaml"
+  ],
   "packageRules": [
     {
-      "matchManagers": ["npm"],
-      "matchUpdateTypes": ["minor", "patch"],
+      "matchManagers": [
+        "npm"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
       "matchIsBreaking": false,
       "groupName": "npm dependencies"
-    } ]
+    },
+    {
+      "matchDatasources": [
+        "custom.diplodocus"
+      ],
+      "matchPackageNames": [
+        "jolars/diplodocus"
+      ],
+      "platformAutomerge": false
+    }
+  ],
+  "gitIgnoredAuthors": [
+    "qualpal-diplodocus-lock@users.noreply.github.com"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "devenv.yaml"
+      ],
+      "matchStrings": [
+        "(?:^|\\r?\\n)[ \\t]+url:[ \\t]+github:jolars/diplodocus/v(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)(?:[ \\t]*\\r?\\n|[ \\t]*$)"
+      ],
+      "datasourceTemplate": "custom.diplodocus",
+      "depNameTemplate": "jolars/diplodocus",
+      "versioningTemplate": "semver"
+    }
+  ],
+  "customDatasources": {
+    "diplodocus": {
+      "defaultRegistryUrlTemplate": "https://api.github.com/repos/jolars/diplodocus/releases?per_page=100",
+      "transformTemplates": [
+        "[$[draft = false and prerelease = false and $contains(tag_name, /^v[0-9]+\\.[0-9]+\\.[0-9]+$/)]]",
+        "($archives := ['diplodocus-x86_64-unknown-linux-gnu.tar.xz', 'diplodocus-aarch64-unknown-linux-gnu.tar.xz', 'diplodocus-x86_64-apple-darwin.tar.xz', 'diplodocus-aarch64-apple-darwin.tar.xz', 'diplodocus-x86_64-pc-windows-msvc.zip', 'diplodocus-aarch64-pc-windows-msvc.zip']; $required := $append($archives, $archives.($ & '.sha256')); [$[($names := assets.name; $count($required[$not($ in $names)]) = 0)]])",
+        "{'sourceUrl': 'https://github.com/jolars/diplodocus', 'releases': [$.{'version': $substring(tag_name, 1), 'releaseTimestamp': published_at, 'changelogUrl': html_url}]}"
+      ]
+    }
+  }
 }
