@@ -91,6 +91,11 @@ components:
     repository: core
     path: build/palette-generator
     module: index.js
+  - id: algorithm-plots
+    repository: core
+    path: build/algorithm-plots
+    module: index.mjs
+    stylesheets: [component.css]
 content:
   - {
       id: app,

@@ -1,0 +1,41 @@
+.algorithm-plots .algorithm-scatter-plots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+}
+
+.algorithm-plots figure {
+  margin: 0;
+  text-align: center;
+}
+
+.algorithm-plots figcaption {
+  font-weight: 600;
+}
+
+.algorithm-plots svg {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+.algorithm-plots svg[tabindex] {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.algorithm-plots svg[tabindex]:active {
+  cursor: grabbing;
+}
+
+.algorithm-plots button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 0.3rem;
+  padding: 0.25em 0.65em;
+  cursor: pointer;
+}

@@ -11,6 +11,7 @@ if ! cmp -s site/sources.env "$workspace/prepared-sources.env" ||
 fi
 
 npm run build:component --prefix web
+bash site/build-algorithm-plots.sh
 
 PATH="$workspace/python-env/bin:$PATH" MPLBACKEND=Agg \
   exec "${DIPLODOCUS:-$PWD/web/node_modules/.bin/diplodocus}" serve --host 127.0.0.1 --port "${DIPLODOCUS_PORT:-8000}" --output build/docs-preview

@@ -17,7 +17,11 @@ pseudo-random sequence to distribute colors evenly in the specified color space,
 ensuring a uniform distribution of colors across the hue, saturation, and
 lightness dimensions.
 
-![HSL color space](images/hsl_sampling.png)
+::: {.component name="algorithm-plots" props='{"view":"hsl"}'}
+
+![HSL color space](images/hsl_sampling.svg)
+
+:::
 
 The next step is to figure out which of the candidate colors are
 maximally distinct from each other. To do so, we first need to measure
@@ -41,7 +45,11 @@ color differences. This makes computing the full color difference matrix
 efficient. To further improve the distance metric, we also apply a power
 function to the computed distances, as suggested by Huang et al. (2015).
 
-![Projections](images/color_space_progression.png)
+::: {.component name="algorithm-plots" props='{"view":"progression"}'}
+
+![The same candidate colors in RGB, XYZ, and DIN99d](images/color_space_progression.svg)
+
+:::
 
 ## Farthest Point Sampling
 
@@ -89,11 +97,19 @@ computed distance matrix.
 
 For the running example, the algorithm would select the following colors.
 
-![Selected colors in DIN99d space](images/selected_colors.png)
+::: {.component name="algorithm-plots" props='{"view":"selected"}'}
+
+![Selected colors in DIN99d space](images/selected_colors.svg)
+
+:::
 
 You can see the computed color palette in the following image.
 
-![Final color palette](images/palette_strip.png)
+::: {.component name="algorithm-plots" props='{"view":"palette"}'}
+
+![Final color palette](images/palette_strip.svg)
+
+:::
 
 As far as the complexity of the algorithm is concerned, it is
 

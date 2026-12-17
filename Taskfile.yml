@@ -49,12 +49,10 @@ tasks:
       - echo "✓ WebAssembly build complete! Files in {{.WASM_BUILD_DIR}}/wasm/"
 
   plots:
-    desc: Generate documentation plots using gnuplot
+    desc: Regenerate the algorithm guide’s static SVG plots
     cmds:
-      - cmake -B {{.BUILD_DIR}} -S . -DBUILD_VISUALIZATIONS=ON -DBUILD_TESTING=OFF -DBUILD_DOCS=OFF
-      - cmake {{.CMAKE_BUILD_FLAGS}}
-      - chmod +x docs/generate_plots.sh
-      - cd {{.BUILD_DIR}} && bash "$(pwd)/../docs/generate_plots.sh"
+      - bash site/build-algorithm-plots.sh
+      - node web/scripts/render-algorithm-plots.mjs
 
   docs:
     desc: Build Doxygen documentation from checked-in guides and figures

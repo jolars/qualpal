@@ -3,7 +3,8 @@ import { svelte } from "@sveltejs/vite-plugin-svelte";
 import viteCompression from "vite-plugin-compression";
 
 export default defineConfig(({ mode }) => {
-  const component = mode === "component";
+  const algorithm = mode === "algorithm";
+  const component = mode === "component" || algorithm;
 
   return {
     base: component ? "./" : "/app/",
@@ -15,12 +16,12 @@ export default defineConfig(({ mode }) => {
       cssCodeSplit: !component,
       assetsInlineLimit: 4096,
       ...(component && {
-        outDir: "../build/palette-generator",
+        outDir: algorithm ? "../build/algorithm-plots" : "../build/palette-generator",
         emptyOutDir: true,
         lib: {
-          entry: "src/component.js",
+          entry: algorithm ? "src/algorithm-plots.js" : "src/component.js",
           formats: ["es"],
-          fileName: () => "index.js",
+          fileName: () => algorithm ? "index.mjs" : "index.js",
           cssFileName: "component",
         },
       }),

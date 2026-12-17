@@ -21,7 +21,6 @@ project(qualpal LANGUAGES CXX VERSION ${project_version_cmake})
 
 option(BUILD_DOCS "Build documentation" OFF)
 option(BUILD_CLI "Build CLI application" OFF)
-option(BUILD_VISUALIZATIONS "Build visualization tools" OFF)
 option(BUILD_WASM "Build WebAssembly bindings" OFF)
 option(BUILD_TUNING "Build tuning/benchmark tools" OFF)
 option(DAP_DEBUG "Interactive debugging" OFF)
@@ -243,26 +242,8 @@ if(BUILD_TESTING)
     endif()
 endif()
 
-if(BUILD_VISUALIZATIONS)
-    find_package(Gnuplot REQUIRED)
-
-    # Data generation executable
-    add_executable(generate_data src/visualization/generate_data.cpp)
-    target_link_libraries(generate_data PRIVATE qualpal::qualpal)
-
-    add_custom_target(
-        plots
-        COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/docs/data
-        COMMAND
-            ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/docs/images
-        COMMAND $<TARGET_FILE:generate_data>
-        COMMAND chmod +x ${CMAKE_SOURCE_DIR}/docs/generate_plots.sh
-        COMMAND ${CMAKE_SOURCE_DIR}/docs/generate_plots.sh
-        WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
-        DEPENDS generate_data
-        COMMENT "Generating documentation plots with gnuplot"
-    )
-endif()
+add_executable(generate_data EXCLUDE_FROM_ALL src/visualization/generate_data.cpp)
+target_link_libraries(generate_data PRIVATE qualpal::qualpal)
 
 if(BUILD_DOCS)
     find_package(Doxygen REQUIRED)
