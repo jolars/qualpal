@@ -242,7 +242,11 @@ if(BUILD_TESTING)
     endif()
 endif()
 
-add_executable(generate_data EXCLUDE_FROM_ALL src/visualization/generate_data.cpp)
+add_executable(
+    generate_data
+    EXCLUDE_FROM_ALL
+    src/visualization/generate_data.cpp
+)
 target_link_libraries(generate_data PRIVATE qualpal::qualpal)
 
 if(BUILD_DOCS)
