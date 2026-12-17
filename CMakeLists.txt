@@ -296,6 +296,7 @@ if(BUILD_DOCS)
         docs/colors.md
         docs/examples.md
         docs/mainpage.md
+        docs/installation.md
         docs/getting_started.md
         include/
         ALL

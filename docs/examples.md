@@ -5,7 +5,7 @@
 Generate a palette from HSL color space.
 
 ```cpp
-#include <qualpal.h>
+#include <qualpal/qualpal.h>
 
 qualpal::Qualpal qp;
 
@@ -50,6 +50,15 @@ auto rgb_pal = qp.generate(3);
 ```
 
 ![Three colors from given RGB input](images/examples/lib_hex.png)
+
+Choose three colors that stand out on a white background.
+
+```cpp
+auto on_white = qualpal::Qualpal{}
+                  .setInputHex({ "#f0f0f0", "#e41a1c", "#377eb8", "#4daf4a" })
+                  .setBackground(qualpal::colors::RGB("#ffffff"))
+                  .generate(3);
+```
 
 Generate a palette using a predefined palette:
 
@@ -147,3 +156,10 @@ qualpal -n 4 -i hex "#4daf4a" "#984ea3" "#ff7f00" "#ffff33" --extend "#e41a1c" "
 ```
 
 ![A fixed palette of red and blue extended with four colors from given RGB input](images/examples/hex_extend.png)
+
+The candidates can also come from a color space. Here `-n 3` requests a palette
+of three colors, including the two fixed colors.
+
+```sh
+qualpal -n 3 -i colorspace "0:180" "0.3:0.6" "0.7:0.9" --extend "#ff0000" "#00ff00"
+```

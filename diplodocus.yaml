@@ -31,6 +31,7 @@ presentation:
       - text: Introduction
         items:
           - { text: "What is Qualpal?", link: docs/index.html }
+          - { text: Installation, link: docs/guides/installation.html }
           - { text: Getting started, link: docs/guides/getting_started.html }
       - text: Guide
         items:
@@ -112,6 +113,14 @@ content:
       repository: core,
       path: site/index.md,
       mount: docs,
+      format: gfm,
+    }
+  - {
+      id: installation,
+      owner: project,
+      repository: core,
+      path: docs/installation.md,
+      mount: docs/guides,
       format: gfm,
     }
   - {

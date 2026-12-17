@@ -1,7 +1,8 @@
 # Getting started {#getting-started}
 
 The main API of qualpal is a builder-style interface that allows you to
-configure the color palette generation process step by step.
+configure the color palette generation process step by step. See
+[Installation](installation.md) to install and link the library.
 
 ## Input Colorspace
 
@@ -21,7 +22,7 @@ hue, saturation, and lightness. For example, to create a color palette
 with colors sampled from the HSL color space, you can use the following code:
 
 ```cpp
-#include <qualpal.h>
+#include <qualpal/qualpal.h>
 using namespace qualpal;
 
 auto pal = Qualpal{}
@@ -33,6 +34,20 @@ In this case, qualpal will generate a number of color points (by default 1000)
 in the specified HSL color space using a Halton pseudo-random sequence.
 
 ![Five colors from the HSL color space](images/examples/hsl_pal.png)
+
+Use `setInputColorspaceRegions` to draw from several ranges in one palette.
+This example samples reds and oranges alongside cyans and blues.
+
+```cpp
+auto warm_and_cool = Qualpal{}
+                       .setInputColorspaceRegions(
+                         {
+                           { { 0, 60 }, { 0.5, 1.0 }, { 0.3, 0.7 } },
+                           { { 180, 240 }, { 0.5, 1.0 }, { 0.3, 0.7 } },
+                         },
+                         ColorspaceType::HSL)
+                       .generate(8);
+```
 
 You can also specify the input color space using LCHab (HCL) by defining
 ranges for hue, chroma, and lightness. For example:
@@ -115,10 +130,8 @@ color using the `setBackground` method:
 qp.setBackground(colors::RGB("#ffffff")); // white background
 ```
 
-By default, the background color is _not_ considered, so if you want to
-ensure that the selected colors are distinct from the background color,
-you need to explicitly set it. This also makes it easy to use qualpal
-for generating color palettes with a dark background, for instance:
+Set the background explicitly when you need the palette to stand out
+against it. For a dark chart, pass a color such as `"#000000"`.
 
 ## Palette Extension
 
@@ -126,7 +139,7 @@ You can extend an existing palette by keeping some colors fixed and adding more
 distinct colors from a candidate set. For example:
 
 ```cpp
-#include <qualpal.h>
+#include <qualpal/qualpal.h>
 using namespace qualpal;
 
 std::vector<colors::RGB> fixed = {
