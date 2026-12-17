@@ -25,15 +25,6 @@
       "matchPackageNames": [
         "!diplodocus"
       ]
-    },
-    {
-      "matchManagers": [
-        "npm"
-      ],
-      "matchPackageNames": [
-        "diplodocus"
-      ],
-      "platformAutomerge": false
     }
   ]
 }
