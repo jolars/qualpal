@@ -91,11 +91,11 @@ The [documentation hub](https://qualpal.cc/docs/) uses Diplodocus and includes
 references for C++, R, and Python. The Svelte app is served at
 [qualpal.cc/app/](https://qualpal.cc/app/).
 
-Install the web dependencies with `npm ci --prefix web`. The Qualpal devenv
-provides Diplodocus and the native build tools. Outside devenv, provide
-Diplodocus on `PATH` or set `DIPLODOCUS` to the CLI path. The site build also
-needs Doxygen, Python 3.14, a C++ compiler, and R with pkgload, pkgbuild, cpp11,
-roxygen2, evaluate, and jsonlite.
+Install the web dependencies and the pinned Diplodocus CLI with
+`npm ci --prefix web`. The Qualpal devenv provides the native build tools.
+The site build needs Doxygen, Python 3.14, a C++ compiler, and R with pkgload,
+pkgbuild, cpp11, roxygen2, evaluate, and jsonlite. Set `DIPLODOCUS` to use a
+different CLI executable.
 
 ```bash
 task site:check

@@ -13,4 +13,4 @@ fi
 npm run build:component --prefix web
 
 PATH="$workspace/python-env/bin:$PATH" MPLBACKEND=Agg \
-  exec "${DIPLODOCUS:-diplodocus}" serve --host 127.0.0.1 --port "${DIPLODOCUS_PORT:-8000}" --output build/docs-preview
+  exec "${DIPLODOCUS:-$PWD/web/node_modules/.bin/diplodocus}" serve --host 127.0.0.1 --port "${DIPLODOCUS_PORT:-8000}" --output build/docs-preview

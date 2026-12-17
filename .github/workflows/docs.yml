@@ -14,73 +14,13 @@ permissions:
   contents: read
 
 jobs:
-  refresh-diplodocus-lock:
-    name: Refresh Diplodocus lock
-    outputs:
-      updated: ${{ steps.commit.outputs.updated }}
-    if: >-
-      github.event.pull_request.user.login == 'renovate[bot]' &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.base.ref == github.event.repository.default_branch &&
-      startsWith(github.head_ref, 'renovate/')
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          persist-credentials: false
-
-      - name: Check whether devenv.lock needs an update
-        id: lock
-        run: |
-          bash site/diplodocus-version.sh
-          if bash site/diplodocus-version.sh --check-lock; then
-            echo 'current=true' >> "$GITHUB_OUTPUT"
-          fi
-
-      - uses: cachix/install-nix-action@v32
-        if: steps.lock.outputs.current != 'true'
-
-      - name: Refresh the Diplodocus input
-        if: steps.lock.outputs.current != 'true'
-        run: |
-          nix run --accept-flake-config github:cachix/devenv/v2.4.0 -- update diplodocus
-          bash site/diplodocus-version.sh --check-lock
-
-      - name: Commit the lockfile to the Renovate branch
-        id: commit
-        if: steps.lock.outputs.current != 'true'
-        env:
-          # Use the release token so the updated commit triggers PR checks.
-          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
-          HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
-        run: |
-          git add -- devenv.lock
-          git -c user.name='Qualpal Diplodocus lock bot' \
-            -c user.email='qualpal-diplodocus-lock@users.noreply.github.com' \
-            commit -m 'chore(deps): refresh the Diplodocus lock'
-          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
-            push origin "HEAD:refs/heads/$HEAD_BRANCH"
-          echo 'updated=true' >> "$GITHUB_OUTPUT"
-
   build:
     name: Build documentation site
-    needs: refresh-diplodocus-lock
-    # A lock refresh has already pushed a new head that gets its own run.
-    if: ${{ always() && needs.refresh-diplodocus-lock.outputs.updated != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Read and verify the Diplodocus pin
-        id: diplodocus
-        run: |
-          version="$(bash site/diplodocus-version.sh --check-lock)"
-          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
-      - uses: jolars/setup-diplodocus@v1
-        with:
-          version: ${{ steps.diplodocus.outputs.version }}
       - uses: actions/setup-python@v7
         with:
           python-version: '3.15'

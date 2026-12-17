@@ -27,5 +27,5 @@ python3 -m venv "$workspace/python-env"
 cp site/sources.env "$workspace/prepared-sources.env"
 if [[ ${1:-} == --prepare-only ]]; then exit 0; fi
 npm run build:component --prefix web
-PATH="$workspace/python-env/bin:$PATH" MPLBACKEND=Agg "${DIPLODOCUS:-diplodocus}" build --no-cache --output build/site
+PATH="$workspace/python-env/bin:$PATH" MPLBACKEND=Agg "${DIPLODOCUS:-$PWD/web/node_modules/.bin/diplodocus}" build --no-cache --output build/site
 python3 site/package.py
