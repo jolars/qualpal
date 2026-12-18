@@ -139,7 +139,7 @@ if(BUILD_CLI)
         FetchContent_Declare(
             CLI11
             GIT_REPOSITORY https://github.com/CLIUtils/CLI11.git
-            GIT_TAG v2.6.1
+            GIT_TAG v2.7.2
             GIT_SHALLOW TRUE
         )
         FetchContent_MakeAvailable(CLI11)
