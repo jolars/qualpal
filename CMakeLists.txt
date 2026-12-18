@@ -190,7 +190,7 @@ if(BUILD_TESTING)
         FetchContent_Declare(
             Catch2
             GIT_REPOSITORY https://github.com/catchorg/Catch2
-            GIT_TAG v3.12.0
+            GIT_TAG v3.16.1
         )
         FetchContent_MakeAvailable(Catch2)
     endif()
