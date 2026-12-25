@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.1](https://github.com/jolars/qualpal/compare/v4.2.0...v4.2.1) (2026-12-25)
+
+### Bug Fixes
+
+- preserve published Getting Started anchors ([`c0fff6b`](https://github.com/jolars/qualpal/commit/c0fff6b392e7571f9a35f51e929fb31be821488f))
+- lighten dark-mode logo axes ([`96ba034`](https://github.com/jolars/qualpal/commit/96ba03481f3f0fd941e02b57c2d406ffa952be4e))
+
 ## [4.2.0](https://github.com/jolars/qualpal/compare/v4.1.0...v4.2.0) (2026-11-24)
 
 ### Features
