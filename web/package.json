@@ -38,7 +38,7 @@
   },
   "overrides": {
     "pseudocode": {
-      "katex": "^0.19.3"
+      "katex": "^0.19.4"
     }
   }
 }
