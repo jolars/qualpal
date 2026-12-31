@@ -5,8 +5,10 @@
 #include "palettes.h"
 #include "palettes_data.h"
 #include "validation.h"
+#include <algorithm>
 #include <cassert>
 #include <limits>
+#include <numeric>
 #include <qualpal/color_difference.h>
 #include <qualpal/colors.h>
 #include <qualpal/qualpal.h>
@@ -141,6 +143,13 @@ Qualpal::setMetric(metrics::MetricType metric)
 }
 
 Qualpal&
+Qualpal::setOptimizeAdjacency(bool enabled)
+{
+  optimize_adjacency = enabled;
+  return *this;
+}
+
+Qualpal&
 Qualpal::setMemoryLimit(double gb)
 {
   if (gb <= 0) {
@@ -185,6 +194,41 @@ Qualpal::setRefinementStarts(int n_starts)
 }
 
 namespace {
+
+// Reversing a run preserves all internal differences. For each possible start,
+// choose the end that most improves the weaker of the two boundary edges.
+// This single O(n^2) pass never reduces the minimum adjacent difference.
+void
+optimizeAdjacency(std::vector<colors::RGB>& palette,
+                  const Matrix<double>& distances,
+                  std::size_t n_fixed)
+{
+  const auto n = palette.size();
+  std::vector<std::size_t> order(n);
+  std::iota(order.begin(), order.end(), 0);
+
+  for (std::size_t i = n_fixed; i + 1 < n; ++i) {
+    std::size_t best = i;
+    double best_gain = 0;
+    for (std::size_t j = i + 1; j < n; ++j) {
+      auto boundary = [&](std::size_t first, std::size_t last) {
+        double d = std::numeric_limits<double>::max();
+        if (i > 0)
+          d = distances(order[i - 1], order[first]);
+        if (j + 1 < n)
+          d = std::min(d, distances(order[last], order[j + 1]));
+        return d;
+      };
+      const double gain = boundary(j, i) - boundary(i, j);
+      if (gain > best_gain) {
+        best_gain = gain;
+        best = j;
+      }
+    }
+    std::reverse(order.begin() + i, order.begin() + best + 1);
+    std::reverse(palette.begin() + i, palette.begin() + best + 1);
+  }
+}
 
 bool
 inSrgbGamutLinear(const colors::Lab& lab, const std::array<double, 3>& wp)
@@ -526,13 +570,20 @@ Qualpal::selectColors(std::size_t n,
 std::vector<colors::RGB>
 Qualpal::generate(std::size_t n)
 {
-  return selectColors(n);
+  return extend({}, n);
 }
 
 std::vector<colors::RGB>
 Qualpal::extend(const std::vector<colors::RGB>& palette, std::size_t n)
 {
-  return selectColors(n, palette);
+  auto result = selectColors(n, palette);
+  if (optimize_adjacency && n > 2 && n - palette.size() > 1) {
+    const std::vector<colors::XYZ> xyz(result.begin(), result.end());
+    const auto distances =
+      selectionDistances(xyz, metric, max_memory, white_point, cvd);
+    optimizeAdjacency(result, distances, palette.size());
+  }
+  return result;
 }
 
 } // namespace qualpal

@@ -7,15 +7,12 @@
 
 namespace qualpal {
 
-std::vector<std::size_t>
-farthestPoints(const std::size_t n,
-               const std::vector<colors::XYZ>& colors,
-               const metrics::MetricType& metric_type,
-               const bool has_bg,
-               const std::size_t n_fixed,
-               const double max_memory,
-               const std::array<double, 3>& white_point,
-               const std::map<std::string, double>& cvd)
+Matrix<double>
+selectionDistances(const std::vector<colors::XYZ>& colors,
+                   const metrics::MetricType& metric_type,
+                   double max_memory,
+                   const std::array<double, 3>& white_point,
+                   const std::map<std::string, double>& cvd)
 {
   // Start with normal vision distances
   Matrix<double> dist_mat =
@@ -57,6 +54,21 @@ farthestPoints(const std::size_t n,
     }
   }
 
+  return dist_mat;
+}
+
+std::vector<std::size_t>
+farthestPoints(const std::size_t n,
+               const std::vector<colors::XYZ>& colors,
+               const metrics::MetricType& metric_type,
+               const bool has_bg,
+               const std::size_t n_fixed,
+               const double max_memory,
+               const std::array<double, 3>& white_point,
+               const std::map<std::string, double>& cvd)
+{
+  const auto dist_mat =
+    selectionDistances(colors, metric_type, max_memory, white_point, cvd);
   const std::size_t n_candidates = colors.size() - n_fixed - (has_bg ? 1 : 0);
   const std::size_t n_colors = colors.size();
 

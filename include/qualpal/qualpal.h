@@ -197,6 +197,19 @@ public:
   Qualpal& setMetric(metrics::MetricType metric);
 
   /**
+   * @brief Reorder selected colors to improve separation between neighbors.
+   *
+   * Useful for bar charts. A local search tries to increase the smallest
+   * adjacent color difference using the configured metric and CVD settings.
+   * It keeps the colors selected by generate() and the fixed prefix of
+   * extend(). The first and last colors are not considered neighbors.
+   *
+   * @param enabled Enable this optional ordering step (off by default).
+   * @return Reference to this object for chaining.
+   */
+  Qualpal& setOptimizeAdjacency(bool enabled);
+
+  /**
    * @brief Set the maximum memory limit (in GB) for color difference matrix.
    * @param gb Memory limit in gigabytes.
    * @return Reference to this object for chaining.
@@ -302,6 +315,7 @@ private:
   ColorspaceType colorspace_input = ColorspaceType::HSL;
   std::array<double, 3> white_point = { 0.95047, 1, 1.08883 }; // D65
   int n_refinement_starts = 5;
+  bool optimize_adjacency = false;
 };
 
 } // namespace qualpal

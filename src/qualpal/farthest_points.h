@@ -10,6 +10,14 @@
 
 namespace qualpal {
 
+// Worst-case distances across normal vision and the active CVD simulations.
+Matrix<double>
+selectionDistances(const std::vector<colors::XYZ>& colors,
+                   const metrics::MetricType& metric_type,
+                   double max_memory,
+                   const std::array<double, 3>& white_point,
+                   const std::map<std::string, double>& cvd);
+
 std::vector<std::size_t>
 farthestPoints(const std::size_t n,
                const std::vector<colors::XYZ>& colors,

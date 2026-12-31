@@ -160,6 +160,24 @@ auto ext_pal = Qualpal{}.setInputRGB(input).extend(fixed, 4);
 `ext_pal` now contains the fixed colors plus two more distinct colors from
 input.
 
+## Adjacent colors {#adjacent-colors}
+
+For a bar chart, adjacent bars can be easier to distinguish when their colors
+are far apart. Enable `setOptimizeAdjacency(true)` in C++ or pass
+`--optimize-adjacency` on the command line.
+
+```cpp
+auto bars = qualpal::Qualpal{}
+              .setInputPalette("ColorBrewer:Set2")
+              .setOptimizeAdjacency(true)
+              .generate(6);
+```
+
+This optional step reorders the selected colors after generation. It tries
+to increase the smallest difference between consecutive colors using your
+metric and color vision settings. When extending a palette, it keeps the
+existing colors in place and includes the transition to the first new color.
+
 ## References
 
 - Machado, Gustavo. M., Oliveira, Manuel. M., & Fernandes, Leandro. A. (2009).

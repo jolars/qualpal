@@ -574,6 +574,15 @@ TEST_CASE("CLI output ends with newline", "[cli][newline]")
 
 TEST_CASE("CLI extend option", "[cli][extend]")
 {
+  SECTION("optimize adjacency across the fixed palette boundary")
+  {
+    auto [exit_code, output] =
+      run_cli("-n 4 -i hex --optimize-adjacency --colorize never "
+              "\"#fefefe\" \"#000000\" --extend \"#555555\" \"#ffffff\"");
+    REQUIRE(exit_code == 0);
+    REQUIRE(output == "#555555\n#ffffff\n#000000\n#fefefe\n");
+  }
+
   SECTION("extend existing palette")
   {
     auto [exit_code, output] =

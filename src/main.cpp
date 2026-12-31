@@ -110,6 +110,11 @@ main(int argc, char** argv)
                 "  cie76       - CIE76 color difference")
     ->check(CLI::IsMember({ "din99d", "ciede2000", "cie76" }));
 
+  bool optimize_adjacency = false;
+  app.add_flag("--optimize-adjacency",
+               optimize_adjacency,
+               "Reorder colors to increase differences between neighbors");
+
   double max_memory = 1.0;
 
   app.add_option(
@@ -361,6 +366,7 @@ main(int argc, char** argv)
 
     qp.setCvd(cvd);
     qp.setMetric(metric);
+    qp.setOptimizeAdjacency(optimize_adjacency);
     qp.setMemoryLimit(max_memory);
     qp.setColorspaceSize(n_colors);
 

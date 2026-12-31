@@ -1,5 +1,6 @@
 #include "../src/qualpal/color_grid.h"
 #include "../src/qualpal/cvd.h"
+#include <algorithm>
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers_floating_point.hpp>
@@ -197,6 +198,62 @@ TEST_CASE("Setting white point affects palette generation", "[white-point]")
 
   // At least one comparison should show different results
   REQUIRE((d65_vs_d50_different || d65_vs_a_different));
+}
+
+TEST_CASE("Adjacent color optimization only changes palette order",
+          "[qualpal][adjacency]")
+{
+  using namespace qualpal;
+
+  Qualpal qp;
+  qp.setInputHex({ "#000000", "#010101", "#ffffff", "#fefefe" });
+  const auto original = qp.generate(4);
+  const auto ordered = qp.setOptimizeAdjacency(true).generate(4);
+  REQUIRE(std::is_permutation(
+    original.begin(), original.end(), ordered.begin(), ordered.end()));
+
+  metrics::CIEDE2000 distance;
+  for (std::size_t i = 1; i < ordered.size(); ++i) {
+    REQUIRE(distance(ordered[i - 1], ordered[i]) > 90);
+  }
+  REQUIRE(qp.generate(4) == ordered);
+  REQUIRE(qp.setOptimizeAdjacency(false).generate(4) == original);
+}
+
+TEST_CASE("Adjacent color optimization uses the selected metric and CVD views",
+          "[qualpal][adjacency][cvd]")
+{
+  using namespace qualpal;
+  const std::vector<colors::RGB> red = { "#ff0000" };
+  Qualpal qp;
+  qp.setInputHex({ "#00ff00", "#0000ff" }).setOptimizeAdjacency(true);
+
+  // Green is farther from red under CIEDE2000. CIE76 and the worst case
+  // across normal and deutan vision both favor blue next to red.
+  REQUIRE(qp.extend(red, 3)[1].hex() == "#00ff00");
+  qp.setMetric(metrics::MetricType::CIE76);
+  REQUIRE(qp.extend(red, 3)[1].hex() == "#0000ff");
+  qp.setMetric(metrics::MetricType::CIEDE2000).setCvd({ { "deutan", 1.0 } });
+  REQUIRE(qp.extend(red, 3)[1].hex() == "#0000ff");
+}
+
+TEST_CASE("Adjacent color optimization respects the fixed palette boundary",
+          "[qualpal][adjacency][extend]")
+{
+  using namespace qualpal;
+  using colors::RGB;
+
+  const std::vector<RGB> fixed = { "#555555", "#ffffff" };
+  Qualpal qp;
+  qp.setInputHex({ "#fefefe", "#000000" }).setOptimizeAdjacency(true);
+  const std::vector<RGB> expected = {
+    "#555555", "#ffffff", "#000000", "#fefefe"
+  };
+  REQUIRE(qp.extend(fixed, 4) == expected);
+  REQUIRE(qp.extend(fixed, 2) == fixed);
+  REQUIRE(qp.generate(1).size() == 1);
+  const auto pair = qp.generate(2);
+  REQUIRE(qp.setOptimizeAdjacency(false).generate(2) == pair);
 }
 
 TEST_CASE("Qualpal::extend preserves fixed palette and adds distinct colors",
