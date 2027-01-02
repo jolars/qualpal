@@ -38,7 +38,7 @@
   },
   "overrides": {
     "pseudocode": {
-      "katex": "^0.19.6"
+      "katex": "^0.19.8"
     },
     "miniflare": {
       "ws": "^8.23.4"
